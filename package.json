@@ -1,0 +1,32 @@
+{
+  "name": "internship---batch-12",
+  "version": "1.0.0",
+  "description": "Lonnis",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "report": "npx playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open",
+    "allure:serve": "allure serve allure-results"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Testing-Mavens-Internship/Internship---Batch-12.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Testing-Mavens-Internship/Internship---Batch-12/issues"
+  },
+  "homepage": "https://github.com/Testing-Mavens-Internship/Internship---Batch-12#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "allure-playwright": "^3.14.0"
+  }
+}

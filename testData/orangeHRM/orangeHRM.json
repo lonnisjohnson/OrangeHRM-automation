@@ -1,0 +1,18 @@
+{
+    "employee": {
+        "firstName": "Playwright",
+        "middleName":"demo",
+        "lastName": "test",
+        "employeeId":"EMP",
+        "username": "abcd@test.com",
+        "password":"Asdfghjkl@1",
+        "confirmPassword":"Asdfghjkl@1"
+    },
+    "leave":{
+        "leaveType":"CAN - Personal",
+        "leavePeriod":"2026-01-01 - 2026-31-12",
+        "leaveEntitlement":5,
+        "partialDays":"All Days",
+        "duration":"Half Day - Morning"
+    }
+}
