@@ -13,7 +13,7 @@ dotenv.config({ path: path.resolve(__dirname, 'env/orangeHRM.env') });
  */
 export default defineConfig({
   testMatch: "/orangeHRM/orangeHRM.test.ts",
-  testDir: './tests',
+  testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -23,31 +23,28 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
- reporter: [
-        ['list'],
-        ['html', {
-            outputFolder: 'playwright-report',
-            open: 'never'
-        }],
-        ['allure-playwright']
-    ],
+  reporter: [
+    ["list"],
+    ["html", { outputFolder: "playwright-report", open: "never" }],
+    ["allure-playwright", { resultsDir: "allure-results" }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on',
-    screenshot:'on',
-    video: 'on',
+    trace: "on",
+    screenshot: "on",
+    video: "on",
     headless: true,
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
 
     // {
