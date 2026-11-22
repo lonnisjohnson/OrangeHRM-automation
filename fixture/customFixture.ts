@@ -4,12 +4,17 @@ import AddEmployeePage from "../pages/addemployeePage";
 import AddLeavePage from "../pages/addLeavePage";
 import MyLeavePage from "../pages/myleavePage";
 import ApplyLeavePage from "../pages/applyleavePage";
+import LeaveListPage from "../pages/leavelistPage";
+import MyLeaveListPage from "../pages/myleavelistPage";
+
 type MyFixtures = {
   loginPage: loginPage;
   addEmployee: AddEmployeePage;
   addLeave: AddLeavePage;
   myLeave:MyLeavePage;
   applyLeave:ApplyLeavePage;
+  leaveList:LeaveListPage;
+  myleaveList:MyLeaveListPage;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -32,6 +37,14 @@ export const test = base.extend<MyFixtures>({
   applyLeave: async ({ page }, use) => {
     const applyLeave = new ApplyLeavePage(page);
     await use(applyLeave);
+  },
+  leaveList: async ({ page }, use) => {
+    const leaveList = new LeaveListPage(page);
+    await use(leaveList);
+  },
+  myleaveList: async ({ page }, use) => {
+    const myleaveList = new MyLeaveListPage(page);
+    await use(myleaveList);
   },
 });
 

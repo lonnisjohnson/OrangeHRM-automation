@@ -14,6 +14,7 @@ dotenv.config({ path: path.resolve(__dirname, 'env/orangeHRM.env') });
 export default defineConfig({
   testMatch: "/orangeHRM/orangeHRM.test.ts",
   testDir: "./tests",
+  timeout: 120000,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -25,7 +26,7 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["list"],
-    ["html", { outputFolder: "playwright-report", open: "never" }],
+    ["html", { outputFolder: "playwright-report" }],
     ["allure-playwright", { resultsDir: "allure-results" }],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -37,7 +38,7 @@ export default defineConfig({
     trace: "on",
     screenshot: "on",
     video: "on",
-    headless: true,
+    headless: false,
   },
 
   /* Configure projects for major browsers */

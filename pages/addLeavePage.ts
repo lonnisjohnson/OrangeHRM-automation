@@ -17,7 +17,8 @@ export default class AddLeavePage{
         await this.page.locator("//label[text()='Leave Type']/parent::div/following-sibling::div/div/div/div/following-sibling::div").click();
         await this.page.getByText(leaveType,{exact:true}).click()
         await this.page.locator("//label[text()='Leave Period']/parent::div/following-sibling::div/div/div/div/following-sibling::div").click();
-        await this.page.locator("//span[text()='2026-01-01 - 2026-31-12']").click();
+        await this.page.getByRole('listbox').getByText(leavePeriod,{exact:true}).click();
+        // await this.page.locator("//span[text()='2026-01-01 - 2026-31-12']").click();
         await this.page.locator("//div[@class='oxd-input-group__label-wrapper'][contains(.,'Entitlement')]/following-sibling::div/input")
         .fill(String(entitlement))
         await this.page.getByRole("button", { name: " Save " }).click();

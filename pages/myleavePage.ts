@@ -10,9 +10,11 @@ export default class MyLeavePage{
      * @param leaveType employee's leave type
      * @param leavePeriod employee's leave period
      */
-    async searchEntitlement(leavePeriod:string){
+    async searchEntitlement(leaveType:string,leavePeriod:string){
+        await this.page.locator("//label[text()='Leave Type']/parent::div/following-sibling::div/div/div/div/following-sibling::div").click();
+        await this.page.getByRole('listbox').getByText(leaveType,{exact:true}).click();
         await this.page.locator("//label[text()='Leave Period']/parent::div/following-sibling::div/div/div/div/following-sibling::div").click();
-        await this.page.locator("//span[text()='2026-01-01 - 2026-31-12']").click();
+        await this.page.getByRole('listbox').getByText(leavePeriod,{exact:true}).click();
         await this.page.getByRole("button", { name: " Search " }).click();
     }
 
